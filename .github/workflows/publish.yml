@@ -1,0 +1,32 @@
+name: Publish signed APK
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'release-version.txt'
+      - 'apk/**'
+      - 'release-notes.md'
+      - '.github/workflows/publish.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Publish verified release asset
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tag="$(cat release-version.txt)"
+          [[ "$tag" =~ ^v0\.[1-9][0-9]*$ ]]
+          apk="apk/RIRO-Studio-${tag}.apk"
+          test -s "$apk"
+          sha256sum -c apk/SHA256SUMS
+          if gh release view "$tag" >/dev/null 2>&1; then
+            echo "Release $tag already exists; use a new version for a new APK."
+            exit 0
+          fi
+          gh release create "$tag" "$apk" --target "$GITHUB_SHA" --title "RIRO Studio $tag" --notes-file release-notes.md --latest
