@@ -1,8 +1,7 @@
-## Built-in asset library
-- 44 original offline assets: clock hands, dial markers, icons, backgrounds and decorations.
-- Visual asset picker with color preview and editable layers.
-- Analog clock starter template and existing custom image support.
-- Preserves native hand pivots and previous v0.20 hand orientation correction.
-- Transparent dial graphics no longer block underlying canvas selections.
+## Expanded resources
+- 129 original offline assets (20 hand styles, 20 dials, 37 icons, 24 backgrounds, 28 decorations).
+- Search by asset name; category counts and live asset color previews.
+- 12 font and digit styles, including seven-segment, dot matrix and rounded LCD, with a preview in the font dialog.
+- All existing assets, custom image imports, native hand pivots, automatic updates and watch transfer retained.
 
-Existing automatic updates and watch transfer retained. New generated faces need physical watch validation.
+Newly authored faces still require physical watch validation.
