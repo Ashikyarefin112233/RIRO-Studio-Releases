@@ -1,5 +1,5 @@
 ## What's new
-- Edit face retains the original thumbnail's detected hand positions instead of jumping to live time.
-- Separate Live clock and Static edit modes.
-- Selecting, moving, resizing and recoloring layers no longer activates the live clock automatically.
-- Unchanged update signing and watch-face transfer protocol.
+- Corrected W3's bottom-origin vertical hand pivot in both static and live previews.
+- Clock-hand artwork is no longer reversed end-for-end; second-hand hub stays at the center.
+- Rotation and resize preserve the native pivot geometry.
+- Original BIN resources and transfer protocol unchanged.
