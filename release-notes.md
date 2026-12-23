@@ -1,5 +1,5 @@
 ## What's new
-- Fixed the extra 180° flip applied automatically to imported analog faces in live preview.
-- Normal hand direction is the default; manual corrections remain saved per face.
-- Hand direction button displays Normal or 180°.
-- Existing editor tools and automatic updater retained.
+- Edit face retains the original thumbnail's detected hand positions instead of jumping to live time.
+- Separate Live clock and Static edit modes.
+- Selecting, moving, resizing and recoloring layers no longer activates the live clock automatically.
+- Unchanged update signing and watch-face transfer protocol.
