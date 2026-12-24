@@ -1,5 +1,4 @@
-- 30 new original offline backgrounds: Luxury glass, Metal & carbon, Cosmic & nature, Abstract textures, AMOLED minimal and Color gradients.
-- 65 background designs total with categorized browsing and larger previews.
-- Backgrounds use high-resolution rendering optimized for the native 410 × 502 display, with existing opacity and color adjustment controls.
-- Previous glass collections and existing editor functionality preserved.
-- Same stable signing certificate.
+- Removed all built-in glass packs, glass backgrounds, glass elements, glass fonts and glass-specific starter layouts.
+- Retained 49 non-glass backgrounds and classic editable assets.
+- Preserved saved faces, standard opacity and color controls, smooth resizing, and watch transfer functionality.
+- Smaller APK with the same stable signing certificate.
