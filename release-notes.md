@@ -1,6 +1,6 @@
-- Smooth alpha-aware resizing with reduced pixelation and fewer edge halos.
-- Choose native render size for new icons and decorations.
-- Layer-only checkerboard opacity preview and repeat opacity adjustments from the original artwork until another edit.
-- New RIRO Studio icon and coordinated dark dialog colors.
-- Updates deferred while edits are unsaved; verified APK installation explains Play Protect scans without bypassing them.
+- Five premium optical collections: Arctic Frost, Clear Crystal, Smoked Quartz, Prismatic Glass and Obsidian Liquid.
+- Ten new high-resolution backgrounds and 180 matching editable icons, clock hands, dials and decorations.
+- Five new glass finishes for dynamic digits, dates, weekdays, AM/PM and batteries.
+- Material-specific colors and transparency, supersampled graphics, direct sizing controls and accurate live recolor previews.
+- Premium collections available for adding and replacing artwork; Emerald Glass remains available.
 - Same stable signing certificate.
