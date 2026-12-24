@@ -1,8 +1,10 @@
-## RIRO Studio v0.32
+## RIRO Studio v0.33 — Animation Studio
 
-- New Studio designs section automatically discovers native W3 BINs in the public Releases repository's `faces/` folder; no manifest or manual import needed.
-- Tap Open to validate and store a face internally. Existing identical local files are reused, and catalog/previews are cached.
-- Added AREFIN W3 Calibrated, RIRO Iron Signal, and W3 Animation Test to the online catalog.
-- Live preview now loops candidate 12-frame graphic resources at up to five frames per second; static editing remains frame-selectable. Simulation only: hardware animation format and cadence still require verification from an original animated BIN.
-- Same application ID, signing certificate and automatic update channel. Original BIN bytes and transfer protocol remain unchanged.
-- Android build and offline JVM tests passed; mobile catalog and physical playback require device testing.
+- Import an animated GIF or a PNG/JPEG image sequence, with fit/crop, frame sampling and dimensions.
+- Native 12-frame transparent, 6-frame opaque and 3-frame opaque profiles; observed playback codes 10, 7 and 12.
+- Animation filmstrip with frame selection, playback, reorder, replace and optional size optimization.
+- Live watch-face preview supports both transparent and opaque animation; the 5 FPS preview is illustrative, not calibrated to device timing.
+- Position, resize, tint, edit and adjust alpha using existing editor controls. Convert opaque animations to 12-frame transparent to edit transparency.
+- Retains original files, 410 × 502 display guide, online design catalog, transfer protocol, application ID and permanent signing certificate.
+- Android build and offline JVM tests passed, including 266 resources from original and diagnostic BINs. Two diagnostic profiles were confirmed by the user on the watch; new imported animations and editor interaction still need mobile/device testing.
+- GIF frames are sampled evenly; original per-frame timing is not exported. One animation layer per created face. Reduced detail may be used to fit native transfer size budget.
