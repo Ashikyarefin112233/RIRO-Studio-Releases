@@ -1,0 +1,35 @@
+name: Publish verified watch-face collection
+on:
+  push:
+    branches: [main]
+    paths: ['collection-inbox/collection.json']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: public-face-index
+  cancel-in-progress: false
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Verify and publish collection
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          for attempt in 1 2 3; do
+            git fetch origin main
+            git reset --hard origin/main
+            test -f collection-inbox/collection.json || exit 0
+            python3 scripts/import_collection.py
+            python3 scripts/generate_catalog.py
+            git add faces catalog.json collection-inbox
+            git commit -m 'Publish validated watch-face collection and refresh index'
+            if git push origin HEAD:main; then exit 0; fi
+          done
+          exit 1
