@@ -1,6 +1,5 @@
-- Five premium optical collections: Arctic Frost, Clear Crystal, Smoked Quartz, Prismatic Glass and Obsidian Liquid.
-- Ten new high-resolution backgrounds and 180 matching editable icons, clock hands, dials and decorations.
-- Five new glass finishes for dynamic digits, dates, weekdays, AM/PM and batteries.
-- Material-specific colors and transparency, supersampled graphics, direct sizing controls and accurate live recolor previews.
-- Premium collections available for adding and replacing artwork; Emerald Glass remains available.
+- 30 new original offline backgrounds: Luxury glass, Metal & carbon, Cosmic & nature, Abstract textures, AMOLED minimal and Color gradients.
+- 65 background designs total with categorized browsing and larger previews.
+- Backgrounds use high-resolution rendering optimized for the native 410 × 502 display, with existing opacity and color adjustment controls.
+- Previous glass collections and existing editor functionality preserved.
 - Same stable signing certificate.
