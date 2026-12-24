@@ -1,10 +1,9 @@
-## RIRO Studio v0.33 — Animation Studio
+## RIRO Studio v0.34 — Aesthetic Collection and faster opening
 
-- Import an animated GIF or a PNG/JPEG image sequence, with fit/crop, frame sampling and dimensions.
-- Native 12-frame transparent, 6-frame opaque and 3-frame opaque profiles; observed playback codes 10, 7 and 12.
-- Animation filmstrip with frame selection, playback, reorder, replace and optional size optimization.
-- Live watch-face preview supports both transparent and opaque animation; the 5 FPS preview is illustrative, not calibrated to device timing.
-- Position, resize, tint, edit and adjust alpha using existing editor controls. Convert opaque animations to 12-frame transparent to edit transparency.
-- Retains original files, 410 × 502 display guide, online design catalog, transfer protocol, application ID and permanent signing certificate.
-- Android build and offline JVM tests passed, including 266 resources from original and diagnostic BINs. Two diagnostic profiles were confirmed by the user on the watch; new imported animations and editor interaction still need mobile/device testing.
-- GIF frames are sampled evenly; original per-frame timing is not exported. One animation layer per created face. Reduced detail may be used to fit native transfer size budget.
+- Added 10 original analog and 10 original digital faces to Studio designs, with matching previews and native 410 × 502 W3 BINs.
+- Catalog sync now prefetches actual digest-verified BINs into a disposable 32 MB disk cache. First sync requires internet; cached opens do not need to re-download.
+- Index local imported copies by Git blob ID rather than reading/hashing every library file on each open.
+- Parse the selected BIN once prior to import and editing; thumbnail workloads are moved to the thumbnail pool. Analog thumbnail-pose matching is deferred until after opening the editor.
+- Analog / Digital catalog category filters. Existing edit, animation and transfer features retained.
+- Same package ID and permanent signing certificate; install over v0.33.
+- Android build and JVM tests passed, including cache restart and corruption rejection. All 20 faces passed offline round-trip and transfer loopback; physical watch and mobile performance verification still pending.
