@@ -33,6 +33,18 @@ if replace:
         data=(out/name).read_bytes()
         assert hashlib.sha1(b"blob "+str(len(data)).encode()+b"\0"+data).hexdigest()==sha
 expected=meta["files"]
+# Exact-name alignment repair: require every replaced object to match the
+# published catalog blob; validate the complete payload before any write.
+repair=meta.get("repair_signature_v1",{})
+if repair:
+    assert not replace and isinstance(repair,dict) and len(repair)==200
+    assert set(repair)==set(expected)
+    current={p.name for p in out.glob("Digital-Premium-Signature-*") if p.is_file()}
+    assert current==set(repair)
+    for name,sha in repair.items():
+        assert re.fullmatch(r"Digital-Premium-Signature-[A-Za-z0-9-]+\.(bin|png)",name)
+        old_data=(out/name).read_bytes()
+        assert hashlib.sha1(b"blob "+str(len(old_data)).encode()+b"\0"+old_data).hexdigest()==sha
 assert len(expected)==int(meta["face_count"])*2 and 1<=meta["face_count"]<=250
 payloads={}
 with zipfile.ZipFile(io.BytesIO(archive)) as z:
@@ -41,7 +53,7 @@ with zipfile.ZipFile(io.BytesIO(archive)) as z:
     for info in infos:
         name=info.filename
         assert re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]{0,99}\.(bin|png)",name)
-        assert name in expected and not (out/name).exists()
+        assert name in expected and (not (out/name).exists() or name in repair)
         assert 0<info.file_size<=(894728 if name.endswith(".bin") else 2_000_000)
         data=z.read(info)
         assert len(data)==info.file_size and hashlib.sha256(data).hexdigest()==expected[name]
@@ -58,6 +70,7 @@ with zipfile.ZipFile(io.BytesIO(archive)) as z:
         payloads[name]=data
 bins=[name[:-4] for name in payloads if name.endswith(".bin")]
 assert len(bins)==meta["face_count"]
+if repair: assert len(bins)==100
 assert all(stem+"-preview.png" in payloads for stem in bins)
 if replace:
     assert len(bins)==100 and all(stem.startswith("Digital-Premium-Signature-") for stem in bins)
@@ -67,4 +80,5 @@ for name,data in payloads.items():(out/name).write_bytes(data)
 for entry in meta["parts"]:(inbox/entry["name"]).unlink()
 meta_path.unlink()
 print(f"Imported {len(bins)} validated W3 faces.")
+
 
