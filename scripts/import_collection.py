@@ -19,6 +19,19 @@ archive=b"".join(parts)
 assert len(archive)<=80_000_000 and hashlib.sha256(archive).hexdigest()==meta["archive_sha256"]
 out=Path("faces")
 existing={hashlib.sha256(p.read_bytes()).hexdigest() for p in out.glob("*.bin")}
+# Optional atomic replacement of the earlier Aura collection, with exact Git blob identities.
+# Validate every removal before touching any existing catalog asset.
+replace=meta.get("replace_aura_v1",{})
+if replace:
+    assert isinstance(replace,dict) and len(replace)==200
+    actual={p.name for p in out.glob("Digital-Premium-Aura-*") if p.is_file()}
+    assert actual==set(replace)
+    assert sum(n.endswith(".bin") for n in replace)==100
+    assert all(n.endswith(".bin") or n.endswith("-preview.png") for n in replace)
+    for name,sha in replace.items():
+        assert re.fullmatch(r"Digital-Premium-Aura-[A-Za-z0-9-]+\.(bin|png)",name)
+        data=(out/name).read_bytes()
+        assert hashlib.sha1(b"blob "+str(len(data)).encode()+b"\0"+data).hexdigest()==sha
 expected=meta["files"]
 assert len(expected)==int(meta["face_count"])*2 and 1<=meta["face_count"]<=250
 payloads={}
@@ -46,7 +59,12 @@ with zipfile.ZipFile(io.BytesIO(archive)) as z:
 bins=[name[:-4] for name in payloads if name.endswith(".bin")]
 assert len(bins)==meta["face_count"]
 assert all(stem+"-preview.png" in payloads for stem in bins)
+if replace:
+    assert len(bins)==100 and all(stem.startswith("Digital-Premium-Signature-") for stem in bins)
+    assert all(stem+"-preview.png" in replace for stem in [n[:-4] for n in replace if n.endswith(".bin")])
+    for name in replace:(out/name).unlink()
 for name,data in payloads.items():(out/name).write_bytes(data)
 for entry in meta["parts"]:(inbox/entry["name"]).unlink()
 meta_path.unlink()
 print(f"Imported {len(bins)} validated W3 faces.")
+
